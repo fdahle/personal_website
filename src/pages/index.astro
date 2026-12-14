@@ -122,7 +122,7 @@ const projects = (await getCollection('projects')).sort((a, b) => {
               at <a href="https://www.tudelft.nl/en/" target="_blank" rel="noopener noreferrer"
                 class="text-teal-700 dark:text-teal-400 hover:underline">TU Delft</a>,
               working with
-              <a href="https://www.tudelft.nl/citg/over-faculteit/afdelingen/geoscience-remote-sensing/staff/scientific-staff/dr-ir-b-bert-wouters"
+              <a href="https://www.tudelft.nl/en/staff/b.wouters/"
                 target="_blank" rel="noopener noreferrer" class="text-teal-700 dark:text-teal-400 hover:underline">Bert Wouters</a>
               and
               <a href="http://doris.tudelft.nl/~rlindenbergh/" target="_blank" rel="noopener noreferrer"
@@ -247,7 +247,7 @@ const projects = (await getCollection('projects')).sort((a, b) => {
               link={project.data.link}
               repo={project.data.repo}
               img={project.data.img}
-              slug={project.slug}
+              slug={project.id}
               tags={project.data.tags}
               wip={project.data.wip}
             />

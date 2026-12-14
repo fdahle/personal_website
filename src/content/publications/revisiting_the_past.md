@@ -1,6 +1,6 @@
 ---
 title: "Revisiting the Past: A comparative study for semantic segmentation of historical images of Adelaide Island using U-nets"
-authors: "Felix Dahle, Bert Wouters, Roderik Lindenbergh"
+authors: "Felix Dahle, Roderik Lindenbergh, Bert Wouters"
 venue: "ISPRS Open Journal of Photogrammetry and Remote Sensing"
 year: 2024
 description: "Building on previous work, we extend the semantic segmentation of historical photographs of Antarctica using U-nets. We compare multiple hyper-parameters and augmentation methods to identify the optimal settings for segmentation of Adelaide Island."

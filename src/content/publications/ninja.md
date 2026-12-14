@@ -1,7 +1,7 @@
 ---
 title: "CITYJSON + WEB = NINJA"
 authors: "Stelios Vitalis, Anna Labetski, Freek Boersma, Felix Dahle, Xiaoa Li, Ken Arroyo Ohori, Hugo Ledoux, Jantien Stoter"
-venue: "XXIVth ISPRS Congress 2020 (Virtual)"
+venue: "15th 3D GeoInfo Conference 2020 (Virtual)"
 year: 2020
 description: "3D city models benefit greatly from a proper web-based solution for visualisation and management. We developed ninja, a web application that allows users to easily load and investigate a CityJSON model through a web browser, providing a reference implementation for CityJSON web applications."
 abstract: |

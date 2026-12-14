@@ -13,8 +13,15 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+
+// Use the post's thumbnail (same one shown on /blog) as its social preview image
+const thumbs = import.meta.glob<{ default: ImageMetadata }>(
+	['../../content/blog/**/thumb.png', '../../content/blog/**/thumb.jpg'],
+	{ eager: true }
+);
+const thumb = (thumbs[`../../content/blog/${post.id}/thumb.png`] ?? thumbs[`../../content/blog/${post.id}/thumb.jpg`])?.default;
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} socialImage={post.data.heroImage ?? thumb}>
 	<Content />
 </BlogPost>

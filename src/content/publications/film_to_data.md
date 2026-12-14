@@ -1,6 +1,6 @@
 ---
 title: "From Film to Data: Automating Meta-Feature Extraction in Historical Aerial Imagery"
-authors: "Felix Dahle, Yushan Liu, Bert Wouters, Roderik Lindenbergh"
+authors: "Felix Dahle, Yushan Liu, Roderik Lindenbergh, Bert Wouters"
 venue: "PFG - Journal of Photogrammetry, Remote Sensing and Geoinformation Science"
 year: 2025
 description: "This paper presents an open-source, automated workflow that uses computer vision and machine learning to extract essential metadata—such as fiducial marks and camera parameters—from historical aerial imagery. Evaluated on over 7,000 images of the Antarctic Peninsula, the method effectively overcomes severe scanning artifacts and missing data to enable accurate 3D reconstructions."

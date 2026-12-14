@@ -17,7 +17,7 @@ const thumbs = import.meta.glob<{ default: ImageMetadata }>(
 export async function getStaticPaths() {
   const [publications, posts] = await Promise.all([
     getCollection('publications'),
-    getCollection('blog'),
+    getCollection('blog', post => import.meta.env.DEV || post.data.published !== false),
   ]);
 
   // Collect all unique tag slugs and map them back to their canonical display name

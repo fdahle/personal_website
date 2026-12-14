@@ -105,9 +105,8 @@ import { SITE_TITLE } from '../consts';
     openAccess?: boolean;
     bibtex?: string;
     tags?: string[];
+    slug?: string;
   }
-
-  const SHARE_ICON = '<i class="fa-solid fa-share-nodes"></i> Share';
 
   // ── Cite modal ──────────────────────────────────────────────────────────────
   const citeModal    = document.getElementById('pub-cite-modal')    as HTMLElement;
@@ -136,7 +135,11 @@ import { SITE_TITLE } from '../consts';
   citeCloseBtnAlt?.addEventListener('click', closeCiteModal);
   citeModal?.addEventListener('click', (e) => { if (e.target === citeModal) closeCiteModal(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && citeModal && !citeModal.classList.contains('hidden')) closeCiteModal();
+    if (e.key === 'Escape' && citeModal && !citeModal.classList.contains('hidden')) {
+      closeCiteModal();
+      // The cite modal can sit on top of the detail modal: only close the top one
+      e.stopImmediatePropagation();
+    }
   });
   // ────────────────────────────────────────────────────────────────────────────
 
@@ -239,7 +242,7 @@ import { SITE_TITLE } from '../consts';
     titleEl.textContent   = data.title   ?? '';
     // Bold the site author's name in the authors list (client-side)
     const authorName = modal?.dataset.authorName ?? 'Felix Dahle';
-    function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function escapeRegExp(s: string){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
     const re = new RegExp(escapeRegExp(authorName), 'g');
     const authorsHtml = (data.authors ?? '').replace(re, `<strong class="font-semibold text-slate-900 dark:text-white">${authorName}</strong>`);
     authorsEl.innerHTML = authorsHtml;

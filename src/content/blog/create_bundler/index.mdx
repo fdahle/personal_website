@@ -11,10 +11,10 @@ import { Image } from 'astro:assets';
 import overview from './images/create_bundler_overview.png';
 import metashape from './images/metashape.png'
 
-If you work with Structure from Motion (SfM) or photogrammetry, you've probably run into the Bundler format (`.out`). It's the standard way to store 3D feature tracks alongside camera calibrations, and it's one of the few ways that I know how to to import your own tie-points into Agisoft Metashape.
+If you work with Structure from Motion (SfM) or photogrammetry, you've probably run into the Bundler format (`.out`). It's the standard way to store 3D feature tracks alongside camera calibrations, and it's one of the few ways that I know how to import your own tie-points into Agisoft Metashape.
 
 And that is what I needed for my project! I had my own tie-point matching pipeline producing pairwise matches, and I wanted to get those into Metashape for further processing. The only way in? A Bundler file. So I decided to build one from scratch.
-In an upcoming post I'll show the Metashape side — how to actually load the bundler file correclty and work with it. Today is about everything that happens before that: going from raw pairwise matches to a clean, valid Bundler file.
+In an upcoming post I'll show the Metashape side — how to actually load the bundler file correctly and work with it. Today is about everything that happens before that: going from raw pairwise matches to a clean, valid Bundler file.
 
 ## The pipeline
 

@@ -1,6 +1,6 @@
 ---
-title: "Enhancing existing Remote-sensing Datasets with weakly supervised Deep Learning: A Case Study on Antarctic Rock outcrops "
-authors: "Felix Dahle, Bert Wouters, Roderik Lindenbergh"
+title: "Enhancing existing Remote-sensing Datasets with weakly supervised Deep Learning: A Case Study on Antarctic Rock outcrops"
+authors: "Felix Dahle, Roderik Lindenbergh, Bert Wouters"
 venue: "XXVth ISPRS Congress 2026 (Toronto, Canada)"
 year: 2026
 description: "We developed a weakly supervised deep-learning framework using a U-Net trained on Sentinel-2 multispectral imagery and elevation data to accurately map Antarctic rock outcrops at a 10 m resolution based on older rock masks. This provides an open-source model for refining existing data sets and refined continent-wide rock mask for cryospheric research."

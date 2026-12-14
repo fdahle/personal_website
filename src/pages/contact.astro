@@ -120,6 +120,12 @@ import { SITE_TITLE } from '../consts';
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const data = new FormData(form);
+        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (submitBtn?.disabled) return;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-60', 'cursor-wait');
+        }
 
         try {
           const res = await fetch(form.action, {
@@ -139,6 +145,11 @@ import { SITE_TITLE } from '../consts';
         } catch {
           errorMsg?.classList.remove('hidden');
           successMsg?.classList.add('hidden');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-60', 'cursor-wait');
+          }
         }
       });
     </script>
