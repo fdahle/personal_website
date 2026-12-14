@@ -9,6 +9,21 @@ import PublicationCard from '../components/PublicationCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PublicationModal from '../components/PublicationModal.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import QRCode from 'qrcode';
+
+// vCard QR code, generated at build time (no third-party request from visitors' browsers)
+const vcard = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Dahle;Felix;;;',
+  'FN:Felix Dahle',
+  'ORG:TU Delft',
+  'TITLE:Postdoctoral Researcher',
+  'EMAIL:f.dahle@tudelft.nl',
+  'URL:https://fdahle.de',
+  'END:VCARD',
+].join('\r\n');
+const qrSvg = await QRCode.toString(vcard, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
 
 const featuredPubs = (await getCollection('publications'))
   .filter(p => p.data.featured)
@@ -278,13 +293,11 @@ const projects = (await getCollection('projects')).sort((a, b) => {
         <p id="qr-modal-title" class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">
           <i class="fa-solid fa-address-card mr-1"></i> Scan to save contact
         </p>
-        <img
-          id="qr-img"
-          src=""
-          alt="vCard QR code"
-          width="192"
-          height="192"
-          class="w-48 h-48 mx-auto rounded-lg"
+        <div
+          role="img"
+          aria-label="vCard QR code"
+          class="w-48 h-48 mx-auto rounded-lg overflow-hidden [&>svg]:w-full [&>svg]:h-full"
+          set:html={qrSvg}
         />
         <p class="mt-4 font-bold text-slate-900 dark:text-white">Felix Dahle</p>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Postdoctoral Researcher · TU Delft</p>
@@ -296,31 +309,12 @@ const projects = (await getCollection('projects')).sort((a, b) => {
 </html>
 
 <script>
-  // ── Profile picture: spin + vCard QR code modal ───────────────────────────
-  const vcard = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    'N:Dahle;Felix;;;',
-    'FN:Felix Dahle',
-    'ORG:TU Delft',
-    'TITLE:Postdoctoral Researcher',
-    'EMAIL:f.dahle@tudelft.nl',
-    'URL:https://fdahle.de',
-    'END:VCARD',
-  ].join('\r\n');
-
-  const qrSrc =
-    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' +
-    encodeURIComponent(vcard);
-
+  // ── Profile picture: vCard QR code modal (QR SVG is rendered at build time) ──
   const profileBtn = document.getElementById('profile-pic-btn') as HTMLElement;
   const modal      = document.getElementById('qr-modal')        as HTMLElement;
   const closeBtn   = document.getElementById('qr-close')        as HTMLButtonElement;
-  const qrImg      = document.getElementById('qr-img')          as HTMLImageElement;
 
   function openModal() {
-    // Lazy-load QR image only on first open
-    if (!qrImg.getAttribute('src')) qrImg.src = qrSrc;
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
