@@ -5,17 +5,14 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
-import remarkMath from 'remark-math';
-import rehypeKatex from 'rehype-katex';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://fdahle.de',
   integrations: [mdx(), sitemap()],
-  markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
-  },
+  // Astro 7 defaults to 'jsx' whitespace stripping, which removes spaces between
+  // inline elements in templates; keep the Astro 6 behaviour.
+  compressHTML: true,
   fonts: [
       {
           provider: fontProviders.local(),

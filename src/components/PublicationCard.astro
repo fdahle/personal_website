@@ -44,8 +44,8 @@ const authorHighlight = `<strong class="font-semibold text-slate-900 dark:text-w
 const authorsHtml = authors ? authors.split(SITE_TITLE).join(authorHighlight) : '';
 ---
 
+{/* "card": vertical card for grid; otherwise: horizontal card for list layout */}
 {variant === 'card' ? (
-  <!-- Vertical card for grid -->
   <div data-pub={pubData} class="flex flex-col border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow overflow-hidden h-full cursor-pointer select-none">
     <!-- Thumbnail -->
     <div class="relative w-full aspect-video overflow-hidden">
@@ -116,7 +116,6 @@ const authorsHtml = authors ? authors.split(SITE_TITLE).join(authorHighlight) : 
     </div>
   </div>
 ) : (
-  <!-- Horizontal card for list layout -->
   <div data-pub={pubData} class="flex flex-col sm:flex-row gap-6 p-6 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow cursor-pointer select-none">
     <div class="w-full sm:w-1/4 flex-shrink-0 rounded overflow-hidden">
       {img ? (
