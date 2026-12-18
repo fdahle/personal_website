@@ -1,0 +1,19 @@
+{
+  // LaTeX Workshop (extension james-yu.latex-workshop): build the CV with
+  // Tectonic through internal/cv/build.mjs, which also regenerates the
+  // publication list from src/content/publications.
+  "latex-workshop.latex.recipes": [
+    { "name": "CV: build.mjs + Tectonic", "tools": ["cv-build"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "cv-build",
+      "command": "node",
+      "args": ["%WORKSPACE_FOLDER%/internal/cv/build.mjs", "%DOC_EXT%"],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.view.pdf.viewer": "tab"
+}
