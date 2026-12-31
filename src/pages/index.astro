@@ -29,7 +29,8 @@ const featuredPubs = (await getCollection('publications'))
   .filter(p => p.data.featured)
   .sort((a, b) => b.data.year - a.data.year);
 
-const allPubCount = (await getCollection('publications')).length;
+// Shown as "peer-reviewed articles", so preprints don't count.
+const allPubCount = (await getCollection('publications')).filter(p => !p.data.preprint).length;
 const projects = (await getCollection('projects')).sort((a, b) => {
   const oa = (a.data.order ?? Number.POSITIVE_INFINITY) as number;
   const ob = (b.data.order ?? Number.POSITIVE_INFINITY) as number;

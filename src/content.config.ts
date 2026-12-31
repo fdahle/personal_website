@@ -24,6 +24,8 @@ const publications = defineCollection({
 		authors: z.string(),
 		venue: z.string(),
 		year: z.number(),
+		// not peer-reviewed (e.g. arXiv); the CV lists these apart and leaves them out of its count
+		preprint: z.boolean().optional(),
 		description: z.string().optional(),
 		abstract: z.string().optional(),
 		img: z.string().optional(),
